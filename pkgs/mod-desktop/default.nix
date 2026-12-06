@@ -6,6 +6,10 @@
   autoPatchelfHook,
   imagemagick,
   libsForQt5,
+  libxcursor,
+  libxrandr,
+  ncurses,
+  readline,
   alsa-lib,
   dbus,
   desktop-file-utils,
@@ -16,11 +20,11 @@
 
 stdenv.mkDerivation rec {
   pname = "mod-desktop";
-  version = "0.0.12";
+  version = "0.0.13";
 
   src = fetchurl {
     url = "https://github.com/moddevices/mod-desktop/releases/download/${version}/mod-desktop-${version}-linux-x86_64.tar.xz";
-    sha256 = "0365qx49hi62n4wkjxw34wy5w9gi2cph3dp9gr9fzma18q4z5yni";
+    sha256 = "1ypk29kkgds7sy8r3rypkd4811hl11dls20gravsf9bxpz3lacb3";
   };
 
   nativeBuildInputs = [
@@ -34,9 +38,13 @@ stdenv.mkDerivation rec {
   buildInputs = [
     alsa-lib
     dbus
+    libxcursor
+    libxrandr
+    ncurses
     pipewire
     pipewire.jack
     qt5.qtbase
+    readline
     shared-mime-info
   ];
 
